@@ -1,5 +1,8 @@
 import { lazy } from "react";
 import Home from "./components/home";
+import { createBrowserRouter } from "react-router-dom";
+import Layout from "./components/layout";
+import ProtectedRoute from "./components/protectedRoute";
 
 const Users = lazy(() => import("./components/users"));
 const SearchUser = lazy(() => import("./components/searchUser"));
@@ -10,49 +13,58 @@ const NotFound = lazy(() => import("./components/notfound"));
 const AboutUs = lazy(() => import("./components/about"));
 const RepoDetails = lazy(() => import("./components/repoDetail"));
 
-export const appRoutes = [
+export function createAppRoutes(authProps) {
+  return createBrowserRouter([
     {
-        path: "/",
-        component: Home,
-        requiresAuth: false
+      path: "/",
+      element: <Layout />,
+      errorElement: <NotFound />,
+      children: [
+        {
+          index: true,
+          element: <Home />,
+        },
+        {
+          path: "users",
+          element: (
+            <ProtectedRoute isLogged={authProps.isLogged}>
+              <Users {...authProps} />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "search",
+          element: <SearchUser {...authProps} />,
+        },
+        {
+          path: "login",
+          element: <Login {...authProps} />,
+        },
+        {
+          path: "authProfile",
+          element: (
+            <ProtectedRoute isLogged={authProps.isLogged}>
+              <AuthProfile {...authProps} />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "user/:username",
+          element: <UserProfile {...authProps} />,
+        },
+        {
+          path: "about",
+          element: <AboutUs {...authProps} />,
+        },
+        {
+          path: "repo/:username/:reponame",
+          element: <RepoDetails {...authProps} />,
+        },
+        {
+            path: "*",
+            element: <NotFound />,
+        }
+      ],
     },
-    {
-        path: "/users",
-        component: Users,
-        requiresAuth: true
-    },
-    {
-        path: "/search",
-        component: SearchUser,
-        requiresAuth: false
-    },
-    {
-        path: "/login",
-        component: Login,
-        requiresAuth: false
-    },
-    {
-        path: "/authProfile",
-        component: AuthProfile,
-        requiresAuth: true
-    },
-    {
-        path: "/users/user/:username",
-        component: UserProfile,
-        requiresAuth: false
-    },
-    {
-        path: "/about",
-        component: AboutUs,
-        requiresAuth: false
-    },
-    {
-        path: "/repoDetail/:reponame/:username",
-        component: RepoDetails,
-        requiresAuth: false
-    },
-    {
-        path: "*",
-        component: NotFound
-    }
-]
+  ]);
+}

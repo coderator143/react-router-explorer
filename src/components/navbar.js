@@ -1,5 +1,5 @@
 import "./styles.css";
-import { Link, Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Navbar = ({ isLogged }) => {
   return (
@@ -16,7 +16,6 @@ const Navbar = ({ isLogged }) => {
           {!isLogged && <Link to="/login">Login</Link>}
         </div>
       </nav>
-      <Outlet />
     </>
   );
 };
