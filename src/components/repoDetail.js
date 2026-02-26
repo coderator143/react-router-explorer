@@ -6,19 +6,20 @@ import { Link } from "react-router-dom";
 const RepoDetail = () => {
   const [gitRepoData, setGitRepoData] = useState();
   const [cloneCopy, setCloneCopy] = useState(false);
-  const { name, username } = useParams();
+  const {reponame, username } = useParams();
 
   useEffect(() => {
     const getGitUser = async () => {
       const response = await axios.get(
-        `https://api.github.com/repos/${username}/${name}`
+        `https://api.github.com/repos/${username}/${reponame}`
       );
       console.log("USER IS HERE", response.data);
       setGitRepoData(response.data);
       return response.data;
     };
     getGitUser().catch((e) => console.error(e));
-  }, [username, name]);
+  }, [username, reponame]);
+
   return (
     <div>
       <div className="top-cont">

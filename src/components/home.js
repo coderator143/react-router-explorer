@@ -1,21 +1,24 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./styles.css";
+import { Link } from "react-router-dom";
 
 const RepoList = () => {
   //State management
   const [repos, setRepos] = useState(null);
   const gitRepos = async () => {
     const response = await axios.get(
-      "https://api.github.com/search/repositories?q=XXX"
+      "https://api.github.com/search/repositories?q=XXX",
     );
     console.log(response.data.items);
     setRepos(response.data.items);
     return response.data;
   };
+
   useEffect(() => {
     gitRepos().catch((e) => console.error(e));
   }, []);
+
   return (
     <div className="users-cont">
       {repos ? (
@@ -30,12 +33,18 @@ const RepoList = () => {
 
             <span className="repo-lang-span">Language: {repo.language}</span>
             <div>
-              By: <button className="repo-owner">{repo.owner.login}</button>
+              By:{" "}
+              <Link
+                className="repo-owner"
+                to={`users/user/${repo.owner.login}`}
+              >
+                {repo.owner.login}
+              </Link>
             </div>
 
-            <button>
+            <Link to={`/repoDetail/${repo.name}/${repo.owner.login}`}>
               <button>View Repo</button>
-            </button>
+            </Link>
           </div>
         ))
       ) : (
