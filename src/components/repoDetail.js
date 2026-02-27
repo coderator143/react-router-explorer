@@ -1,24 +1,11 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useLoaderData } from "react-router-dom";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const RepoDetail = () => {
-  const [gitRepoData, setGitRepoData] = useState();
   const [cloneCopy, setCloneCopy] = useState(false);
-  const {reponame, username } = useParams();
 
-  useEffect(() => {
-    const getGitUser = async () => {
-      const response = await axios.get(
-        `https://api.github.com/repos/${username}/${reponame}`
-      );
-      console.log("USER IS HERE", response.data);
-      setGitRepoData(response.data);
-      return response.data;
-    };
-    getGitUser().catch((e) => console.error(e));
-  }, [username, reponame]);
+  const gitRepoData = useLoaderData();
 
   return (
     <div>

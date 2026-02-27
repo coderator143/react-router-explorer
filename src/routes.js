@@ -22,7 +22,7 @@ export function createAppRoutes(authProps) {
       children: [
         {
           index: true,
-          element: <Home />,
+          element: <Home />,     
         },
         {
           path: "users",
@@ -50,6 +50,17 @@ export function createAppRoutes(authProps) {
         },
         {
           path: "user/:username",
+          loader: async ({ params }) => {
+            const { username } = params;
+            try {
+              const response = await fetch(
+                `https://api.github.com/users/${username}`,
+              );
+              return response.json();
+            } catch (e) {
+              console.error(e);
+            }
+          },
           element: <UserProfile {...authProps} />,
         },
         {
@@ -58,12 +69,23 @@ export function createAppRoutes(authProps) {
         },
         {
           path: "repo/:username/:reponame",
+          loader: async ({ params }) => {
+            const { username, reponame } = params;
+            try {
+              const response = await fetch(
+                `https://api.github.com/repos/${username}/${reponame}`,
+              );
+              return response.json();
+            } catch (e) {
+              console.error(e);
+            }
+          },
           element: <RepoDetails {...authProps} />,
         },
         {
-            path: "*",
-            element: <NotFound />,
-        }
+          path: "*",
+          element: <NotFound />,
+        },
       ],
     },
   ]);

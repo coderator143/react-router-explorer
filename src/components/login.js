@@ -26,6 +26,7 @@ const Login = ({ setIsLogged, setUsername }) => {
       setErrorMsg("Invalid Credentials");
     }
   };
+  
   return (
     <form className="login-form" onSubmit={handleLogin}>
       <span className="error-span">{errorMsg}</span>

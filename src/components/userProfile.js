@@ -1,21 +1,8 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
 import "./styles.css";
-import { useParams } from "react-router-dom";
+import { useLoaderData } from "react-router-dom";
 
 const UserProfile = () => {
-  const [gitUserData, setGitUserData] = useState({});
-  const { username } = useParams();
-
-  useEffect(() => {
-    const getGitUser = async () => {
-      const response = await axios.get(`https://api.github.com/users/${username}`);
-      console.log("USER IS HERE", response.data);
-      setGitUserData(response.data);
-      return response.data;
-    };
-    getGitUser().catch((e) => console.error(e));
-  }, [username]);
+  const gitUserData = useLoaderData();
 
   return (
     <div className="user-profile-main-cont">
